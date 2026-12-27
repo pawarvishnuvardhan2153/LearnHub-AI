@@ -1,0 +1,10 @@
+import { authenticatedFetch, readApiResponse } from '@/services/apiClient'
+const json = (method, body, signal) => ({ method, signal, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+export const listCases = (signal) => authenticatedFetch('/api/evaluations/cases', { signal }).then(readApiResponse)
+export const getCase = (id, signal) => authenticatedFetch('/api/evaluations/cases/' + encodeURIComponent(id), { signal }).then(readApiResponse)
+export const createCase = (body, signal) => authenticatedFetch('/api/evaluations/cases', json('POST', body, signal)).then(readApiResponse)
+export const updateCase = (id, body, signal) => authenticatedFetch('/api/evaluations/cases/' + encodeURIComponent(id), json('PATCH', body, signal)).then(readApiResponse)
+export const deleteCase = (id, signal) => authenticatedFetch('/api/evaluations/cases/' + encodeURIComponent(id), { method: 'DELETE', signal }).then(readApiResponse)
+export const runEvaluation = (body, signal) => authenticatedFetch('/api/evaluations/runs', json('POST', body, signal)).then(readApiResponse)
+export const listRuns = (signal) => authenticatedFetch('/api/evaluations/runs', { signal }).then(readApiResponse)
+export const getRun = (id, signal) => authenticatedFetch('/api/evaluations/runs/' + encodeURIComponent(id), { signal }).then(readApiResponse)

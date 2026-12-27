@@ -1,0 +1,10 @@
+# Frontend dependencies and generated output
+node_modules/
+dist/
+coverage/
+.vite/
+
+# Local environment files
+.env
+.env.*
+!.env.example

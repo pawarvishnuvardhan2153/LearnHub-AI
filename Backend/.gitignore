@@ -1,0 +1,38 @@
+# Backend build and test output
+bin/
+obj/
+TestResults/
+*.trx
+*.coverage
+*.coveragexml
+.vs/
+*.user
+*.suo
+
+# Backend local scratch output
+.tmp/
+
+# Downloaded ONNX model assets are restored by the setup script.
+models/**
+!models/README.md
+
+# Backend local secrets; safe appsettings.json files stay trackable
+.env
+.env.*
+!.env.example
+**/secrets.json
+**/*secrets*.json
+**/appsettings.*.local.json
+**/appsettings.Local.json
+*.pfx
+*.p12
+*.pem
+*.key
+*.crt
+*.cer
+*.db
+*.sqlite
+*.sqlite3
+*.mdf
+*.ldf
+*.log

@@ -1,0 +1,52 @@
+# Secrets and local environment files
+.env
+.env.*
+!.env.example
+**/secrets.json
+**/*secrets*.json
+**/appsettings.*.local.json
+**/appsettings.Local.json
+
+# Private keys and certificates
+*.pfx
+*.p12
+*.pem
+*.key
+*.crt
+*.cer
+
+# Local databases and logs
+*.db
+*.sqlite
+*.sqlite3
+*.mdf
+*.ldf
+*.log
+
+# Frontend dependencies and generated output
+**/node_modules/
+**/dist/
+**/coverage/
+**/.vite/
+**/test-results/
+
+# .NET build and test output
+**/bin/
+**/obj/
+**/TestResults/
+*.trx
+*.coverage
+*.coveragexml
+
+# IDE and operating system state
+.vs/
+**/.vs/
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.user
+*.suo
+.DS_Store
+Thumbs.db
+*.tmp
+*.swp

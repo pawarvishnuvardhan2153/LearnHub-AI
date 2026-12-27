@@ -1,0 +1,39 @@
+name: Backend CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: local_test_only
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
+    env:
+      LEARNHUB_TEST_POSTGRES: Host=127.0.0.1;Port=5432;Database=postgres;Username=postgres;Password=local_test_only
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.101
+      - name: Restore
+        run: dotnet restore LearnHubAI.sln
+      - name: Build
+        run: dotnet build LearnHubAI.sln --configuration Release --no-restore
+      - name: Test
+        run: dotnet test LearnHubAI.sln --configuration Release --no-build
+      - name: Build Docker image
+        run: docker build --tag learnhubai-api:ci .
